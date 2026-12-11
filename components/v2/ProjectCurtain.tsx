@@ -70,7 +70,7 @@ export default function ProjectCurtain({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="mr-1 font-mono text-xs font-extrabold text-navy-900/60">
+            <span className="mr-1 text-xs font-extrabold tabular-nums text-navy-900/60">
               {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
             </span>
             <button
@@ -196,7 +196,7 @@ export default function ProjectCurtain({
                 </div>
                 <div className="mt-2 px-1 pb-0.5">
                   <div className="flex items-center gap-1.5 text-[10px] font-bold text-amber-dark">
-                    <span className="font-mono">{String(idx + 1).padStart(2, "0")}</span>
+                    <span className="tabular-nums">{String(idx + 1).padStart(2, "0")}</span>
                     <span className="truncate text-slate-400">{proj.tag}</span>
                   </div>
                   <div className="mt-0.5 truncate text-xs font-extrabold text-navy-900">

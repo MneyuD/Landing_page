@@ -50,7 +50,7 @@ export default function Footer({ t, locale }: { t: Dict; locale: Locale }) {
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-brand" />
                 {t.topbar.group}
               </span>
-              <span className="inline-flex items-center rounded-full bg-sand px-3.5 py-1.5 font-mono text-xs font-semibold text-slate-600">
+              <span className="inline-flex items-center rounded-full bg-sand px-3.5 py-1.5 text-xs font-semibold tabular-nums text-slate-600">
                 {f.taxLabel}: {site.taxCode}
               </span>
             </div>

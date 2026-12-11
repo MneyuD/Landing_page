@@ -93,7 +93,7 @@ export default function StackedPhotoDeck({
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#060d18]/45 via-transparent to-transparent" />
-                    <span className="absolute left-5 top-5 rounded-full bg-[#060d18]/75 px-3.5 py-1.5 font-mono text-xs font-extrabold text-amber-brand ring-1 ring-white/15 backdrop-blur">
+                    <span className="absolute left-5 top-5 rounded-full bg-[#060d18]/75 px-3.5 py-1.5 text-xs font-extrabold tabular-nums text-amber-brand ring-1 ring-white/15 backdrop-blur">
                       {String(i + 1).padStart(2, "0")} / {String(cards.length).padStart(2, "0")}
                     </span>
                   </div>
@@ -101,7 +101,7 @@ export default function StackedPhotoDeck({
                   {/* Cột thông tin súc tích 4/12 */}
                   <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-4 lg:p-10">
                     <div>
-                      <div className="font-mono text-5xl font-extrabold text-white/10 lg:text-6xl">
+                      <div className="text-5xl font-extrabold tabular-nums text-white/10 lg:text-6xl">
                         {String(i + 1).padStart(2, "0")}
                       </div>
                       <h3 className="mt-4 text-2xl font-extrabold leading-snug text-white lg:text-3xl">

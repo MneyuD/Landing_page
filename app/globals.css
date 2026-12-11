@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071a33;
+  --color-navy-900: #0b2545;
+  --color-navy-800: #13335c;
+  --color-navy-700: #1d4677;
+  --color-amber-brand: #f2a516;
+  --color-amber-dark: #d68a00;
+  --color-sand: #f5f2ec;
+  --color-ink: #1a2230;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; font-family: var(--font-sans); }
+body { color: var(--color-ink); background: #fff; font-family: var(--font-sans); }
+
+/* Placeholder ảnh: nền công nghiệp có sọc chéo, thay bằng ảnh thật trong /public/images */
+.photo-ph {
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px),
+    linear-gradient(160deg, #1d4677 0%, #0b2545 55%, #071a33 100%);
+}
+.road-lines {
+  background-image: repeating-linear-gradient(90deg, rgba(242,165,22,.9) 0 46px, transparent 46px 80px);
+  height: 4px;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--color-amber-dark);
+}
+.eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--color-amber-brand); }
+
+/* Quỹ đạo quanh quả cầu ở trang Giới thiệu */
+@keyframes orbit-spin { from { rotate: 0deg; } to { rotate: 360deg; } }
+.orbit-ring { animation: orbit-spin 18s linear infinite; }
+.orbit-ring-rev { animation: orbit-spin 26s linear infinite reverse; }
+@media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-ring-rev { animation: none; } }
+@keyframes lb-fade { from { opacity: .3; } to { opacity: 1; } }
+@keyframes chip-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes pulse-ring { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes scroll-dot { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chip-float { animation: none !important; } }
+/* Quả cầu ảnh 3D: lõi cầu sáng dịu + thẻ ảnh bo góc khử răng cưa */
+.orbit-core {
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .45) 42%, rgba(232, 237, 244, .32) 72%, rgba(11, 37, 69, .10) 100%);
+  box-shadow:
+    inset -18px -22px 44px rgba(11, 37, 69, .09),
+    inset 14px 14px 32px rgba(255, 255, 255, .85),
+    0 24px 60px rgba(11, 37, 69, .08);
+}
+.orbit-tile { pointer-events: none; }
+.orbit-frame {
+  pointer-events: none;
+  transition: border-color .22s ease, box-shadow .22s ease;
+}
+.orbit-tile[data-front="1"] .orbit-frame { pointer-events: auto; }
+.orbit-card {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0) scale(1);
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+}
+.orbit-tile.is-active .orbit-card {
+  transform: translateZ(28px) scale(1.12);
+}
+.orbit-tile.is-active .orbit-frame {
+  border-color: #f2a516;
+  box-shadow: 0 10px 22px rgba(11, 37, 69, .22);
+}
+.orbit-tile.is-hover .orbit-card {
+  transform: translateZ(42px) scale(1.16);
+}
+.orbit-tile.is-hover .orbit-frame {
+  border-color: #f2a516;
+  box-shadow: 0 12px 24px rgba(11, 37, 69, .24);
+}
+.orbit-stage[data-hover="1"] { cursor: pointer; }
+@keyframes fx-spin { to { rotate: 360deg; } }
+@keyframes showcase-in {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes showcase-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes v2-wipe {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes v2-kenburns {
+  from { transform: scale(1.08) translate3d(-1.2%, 0, 0); }
+  to { transform: scale(1) translate3d(1.2%, 0, 0); }
+}
+@keyframes char-light-wave {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 0 rgba(242, 165, 22, 0)); }
+  14% { filter: brightness(1.7) drop-shadow(0 0 18px rgba(242, 165, 22, .55)); }
+  28% { filter: brightness(1) drop-shadow(0 0 0 rgba(242, 165, 22, 0)); }
+}
+.v2-wordmark-char {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, .92) 0%,
+    rgba(242, 165, 22, .82) 52%,
+    rgba(242, 165, 22, .12) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: char-light-wave 3.8s ease-in-out infinite;
+}
+@keyframes v3-col-up {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+@keyframes v3-col-down {
+  from { transform: translate3d(0, -50%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes v3-iris {
+  from { clip-path: circle(8% at 50% 50%); opacity: .45; }
+  to { clip-path: circle(78% at 50% 50%); opacity: 1; }
+}
+.v3-col-mask {
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-motion, .v2-wordmark-char, .v3-motion { animation: none !important; }
+}
+
+/* ===== Hiệu ứng xuất hiện khi cuộn (components/ScrollReveal.tsx) ===== */
+.js-reveal [data-reveal] {
+  transition: opacity .45s cubic-bezier(.2,.7,.2,1), transform .5s cubic-bezier(.2,.7,.2,1), clip-path .6s cubic-bezier(.65,0,.25,1), filter .45s ease;
+  transition-delay: calc(var(--d, 0ms) * .55);
+}
+.js-reveal [data-reveal]:not(.is-in) { opacity: 0; }
+.js-reveal [data-reveal="up"]:not(.is-in)    { transform: translate3d(0, 32px, 0); }
+.js-reveal [data-reveal="down"]:not(.is-in)  { transform: translate3d(0, -36px, 0); }
+.js-reveal [data-reveal="left"]:not(.is-in)  { transform: translate3d(-60px, 0, 0); }
+.js-reveal [data-reveal="right"]:not(.is-in) { transform: translate3d(60px, 0, 0); }
+.js-reveal [data-reveal="zoom"]:not(.is-in)  { transform: scale(.9) translate3d(0, 24px, 0); filter: blur(6px); }
+/* wipe: khung ảnh nở ra từ giữa + ảnh từ mờ sang nét (khung không đóng kín 100% để IntersectionObserver vẫn nhận) */
+.js-reveal [data-reveal="wipe"] {
+  clip-path: inset(0 0 0 0 round 16px);
+  transition: opacity .5s ease calc(var(--d, 0ms) * .55), clip-path .65s cubic-bezier(.22,1,.36,1) calc(var(--d, 0ms) * .55);
+}
+.js-reveal [data-reveal="wipe"]:not(.is-in) { opacity: .2; clip-path: inset(14% 18% 14% 18% round 28px); }
+.js-reveal [data-reveal="wipe"] img { transition: transform .85s cubic-bezier(.22,1,.36,1) calc(var(--d, 0ms) * .55), filter .55s ease calc(var(--d, 0ms) * .55); }
+.js-reveal [data-reveal="wipe"]:not(.is-in) img { transform: scale(1.35); filter: blur(10px) saturate(.6); }
+.js-reveal [data-reveal="line"] { transform-origin: left; }
+.js-reveal [data-reveal="line"]:not(.is-in)  { opacity: 1; transform: scaleX(0); }
+
+/* ===== Dải logo đối tác chạy ngang ===== */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee var(--dur, 40s) linear infinite; }
+.marquee-track.reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* nút báo giá: ánh sáng lướt qua */
+.shine { position: relative; overflow: hidden; }
+.shine::after { content: ""; position: absolute; inset: 0; translate: -120% 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); animation: shine 3.2s ease-in-out infinite; }
+@keyframes shine { 0%, 55% { translate: -120% 0; } 100% { translate: 120% 0; } }

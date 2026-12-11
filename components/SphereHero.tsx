@@ -154,12 +154,10 @@ export default function SphereHero({
                 className="animate-[lb-fade_.45s_ease]"
               >
                 <span className="eyebrow">{t.hero.eyebrow}</span>
-                <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-navy-900 sm:text-5xl lg:text-[56px]">
-                  {t.hero.title[0]}
-                  <br />
-                  <span className="text-amber-dark">{t.hero.title[1]}</span>
-                  <br />
-                  {t.hero.title[2]}
+                <h1 className="mt-5 text-3xl font-extrabold leading-[1.2] tracking-tight text-navy-900 sm:text-4xl lg:text-[46px] xl:text-[50px]">
+                  <span className="block lg:whitespace-nowrap">{t.hero.title[0]}</span>
+                  <span className="block text-amber-dark lg:whitespace-nowrap">{t.hero.title[1]}</span>
+                  <span className="block lg:whitespace-nowrap">{t.hero.title[2]}</span>
                 </h1>
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
                   {t.hero.desc}
@@ -337,12 +335,10 @@ export default function SphereHero({
                 / <span className="text-navy-900">{t.nav[1]}</span>
               </nav>
               <span className="eyebrow">{t.aboutPage.eyebrow}</span>
-              <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-navy-900 sm:text-5xl lg:text-[54px]">
-                {t.aboutPage.title[0]}
-                <br />
-                <span className="text-amber-dark">{t.aboutPage.title[1]}</span>
-                <br />
-                {t.aboutPage.title[2]}
+              <h1 className="mt-5 text-3xl font-extrabold leading-[1.2] tracking-tight text-navy-900 sm:text-4xl lg:text-[44px] xl:text-[48px]">
+                <span className="block lg:whitespace-nowrap">{t.aboutPage.title[0]}</span>
+                <span className="block text-amber-dark lg:whitespace-nowrap">{t.aboutPage.title[1]}</span>
+                <span className="block lg:whitespace-nowrap">{t.aboutPage.title[2]}</span>
               </h1>
               <p className="mt-6 max-w-md text-base leading-relaxed text-slate-600 md:text-lg">
                 {t.aboutPage.desc}

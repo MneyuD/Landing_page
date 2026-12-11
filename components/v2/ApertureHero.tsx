@@ -94,7 +94,7 @@ export default function ApertureHero({
             {t.hero.eyebrow}
           </span>
 
-          <h1 className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-[0_6px_26px_rgba(0,0,0,.48)] sm:text-5xl lg:text-[56px]">
+          <h1 className="mt-4 text-3xl font-extrabold leading-[1.24] tracking-tight text-white drop-shadow-[0_6px_26px_rgba(0,0,0,.48)] sm:text-5xl lg:text-[56px]">
             {t.v2.heroTitle[0]}
             <br />
             <span className="text-amber-brand">{t.v2.heroTitle[1]}</span>

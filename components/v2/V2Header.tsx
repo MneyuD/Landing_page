@@ -20,10 +20,13 @@ export default function V2Header({ t, locale }: { t: Dict; locale: Locale }) {
   const langBoxRef = useRef<HTMLDivElement>(null);
 
   const navLinks = [
-    { label: t.nav[3], href: "#du-an-v2" },
-    { label: t.nav[2], href: "#nang-luc-v2" },
-    { label: t.nav[1], href: `/${locale}/gioi-thieu` },
-    { label: t.nav[6], href: "#bao-gia" },
+    { label: t.nav[0], href: "#top", active: true },
+    { label: t.nav[1], href: `/${locale}/gioi-thieu`, active: false },
+    { label: t.nav[2], href: "#nang-luc-v2", active: false },
+    { label: t.nav[3], href: "#du-an-v2", active: false },
+    { label: t.nav[4], href: "#phong-van-v2", active: false },
+    { label: t.nav[5], href: "#tuyen-dung-v2", active: false },
+    { label: t.nav[6], href: "#bao-gia", active: false },
   ];
 
   useEffect(() => {
@@ -73,7 +76,7 @@ export default function V2Header({ t, locale }: { t: Dict; locale: Locale }) {
           : "bg-gradient-to-b from-[#050c17]/80 via-[#050c17]/40 to-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
         {/* Trái: Logo (không nền trắng) + tên công ty 1 hàng gọn */}
         <Link href={`/${locale}/v2`} className="group flex shrink-0 items-center gap-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center transition group-hover:scale-105">
@@ -84,27 +87,22 @@ export default function V2Header({ t, locale }: { t: Dict; locale: Locale }) {
           </span>
         </Link>
 
-        {/* Giữa: Điều hướng 1 hàng, không đánh số, không xuống dòng */}
-        <nav aria-label="V2 Sections" className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((item) =>
-            item.href.startsWith("#") ? (
-              <a
-                key={item.href}
-                href={item.href}
-                className="whitespace-nowrap text-[13px] font-semibold tracking-wide text-white/75 transition hover:text-amber-brand"
-              >
+        {/* Giữa: Đủ 7 mục điều hướng như V1 trên 1 hàng, không xuống dòng */}
+        <nav aria-label="V2 Sections" className="hidden items-center gap-5 xl:flex">
+          {navLinks.map((item) => {
+            const cls = `whitespace-nowrap text-[13px] font-semibold tracking-wide transition ${
+              item.active ? "text-amber-brand" : "text-white/75 hover:text-amber-brand"
+            }`;
+            return item.href.startsWith("#") ? (
+              <a key={item.href} href={item.href} className={cls}>
                 {item.label}
               </a>
             ) : (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="whitespace-nowrap text-[13px] font-semibold tracking-wide text-white/75 transition hover:text-amber-brand"
-              >
+              <Link key={item.href} href={item.href} className={cls}>
                 {item.label}
               </Link>
-            ),
-          )}
+            );
+          })}
         </nav>
 
         {/* Phải: Chuyển nhanh V1/V2/V3 + Chọn 5 ngôn ngữ + CTA (tất cả 1 hàng) */}
@@ -175,7 +173,7 @@ export default function V2Header({ t, locale }: { t: Dict; locale: Locale }) {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menu"
             aria-expanded={menuOpen}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/[0.06] text-white lg:hidden"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/[0.06] text-white xl:hidden"
           >
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d={menuOpen ? "M4 4l10 10M14 4L4 14" : "M2 5h14M2 9h14M2 13h14"} />
@@ -186,7 +184,7 @@ export default function V2Header({ t, locale }: { t: Dict; locale: Locale }) {
 
       {/* Menu trượt gọn cho tablet/mobile */}
       {menuOpen && (
-        <div className="border-t border-white/10 bg-[#050c17]/95 px-5 py-4 backdrop-blur-xl lg:hidden">
+        <div className="border-t border-white/10 bg-[#050c17]/95 px-5 py-4 backdrop-blur-xl xl:hidden">
           <div className="grid gap-1 sm:grid-cols-2">
             {navLinks.map((item) =>
               item.href.startsWith("#") ? (

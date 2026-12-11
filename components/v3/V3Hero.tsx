@@ -61,12 +61,10 @@ export default function V3Hero({
               <span>{t.hero.eyebrow}</span>
             </div>
 
-            <h1 className="mt-7 text-4xl font-extrabold leading-[1.03] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[54px]">
-              {t.hero.title[0]}
-              <br />
-              <span className="text-[#1a75bc]">{t.hero.title[1]}</span>
-              <br />
-              {t.hero.title[2]}
+            <h1 className="mt-7 text-3xl font-extrabold leading-[1.2] tracking-[-0.03em] text-ink sm:text-4xl lg:text-[44px] xl:text-[48px]">
+              <span className="block lg:whitespace-nowrap">{t.hero.title[0]}</span>
+              <span className="block text-[#1a75bc] lg:whitespace-nowrap">{t.hero.title[1]}</span>
+              <span className="block lg:whitespace-nowrap">{t.hero.title[2]}</span>
             </h1>
 
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-slate-600 md:text-base">

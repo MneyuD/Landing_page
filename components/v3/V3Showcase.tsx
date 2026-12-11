@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import Lightbox from "@/components/Lightbox";
 import V3Header from "./V3Header";
 import V3Hero, { type V3Photo } from "./V3Hero";
+import V3InterviewVideo from "./V3InterviewVideo";
 import V3InteractiveLens from "./V3InteractiveLens";
 import V3ProjectIndex, { type V3ProjectRow } from "./V3ProjectIndex";
 import V3ServiceWheel from "./V3ServiceWheel";
@@ -79,6 +80,7 @@ export default function V3Showcase({ t, locale }: { t: Dict; locale: Locale }) {
     <>
       <V3Header t={t} locale={locale} />
       <V3Hero t={t} col1={col1} col2={col2} col3={col3} onOpenPhoto={openPhoto} />
+      <V3InterviewVideo t={t} />
       <V3InteractiveLens t={t} onOpenPhoto={openPhoto} />
       <V3ProjectIndex t={t} projects={projects} onOpenPhoto={openPhoto} />
       <V3ServiceWheel t={t} onOpenPhoto={openPhoto} />

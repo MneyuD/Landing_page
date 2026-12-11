@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import Lightbox from "@/components/Lightbox";
 import V2Header from "./V2Header";
 import ApertureHero, { type V2Photo } from "./ApertureHero";
+import V2InterviewVideo from "./V2InterviewVideo";
 import ProjectCurtain, { type CurtainProject } from "./ProjectCurtain";
 import KineticFilmstrip from "./KineticFilmstrip";
 import StackedPhotoDeck, { type DeckCard } from "./StackedPhotoDeck";
@@ -119,6 +120,7 @@ export default function V2Showcase({ t, locale }: { t: Dict; locale: Locale }) {
     <>
       <V2Header t={t} locale={locale} />
       <ApertureHero t={t} featured={featured} onOpenPhoto={openPhoto} />
+      <V2InterviewVideo t={t} />
       <ProjectCurtain t={t} projects={curtainProjects} onOpenPhoto={openPhoto} />
       <KineticFilmstrip t={t} rowA={stripRowA} rowB={stripRowB} onOpenPhoto={openPhoto} />
       <StackedPhotoDeck t={t} cards={deckCards} onOpenPhoto={openPhoto} />

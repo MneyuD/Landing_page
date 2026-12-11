@@ -43,7 +43,7 @@ export default function V3Footer({ t, locale }: { t: Dict; locale: Locale }) {
   }, []);
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-ink/8 bg-white text-ink">
+    <footer id="tuyen-dung-v3" className="relative isolate overflow-hidden border-t border-ink/8 bg-white text-ink">
       {/* Lớp ảnh phong cảnh thực tế đội xe hoàng hôn ở nửa dưới, tan mềm từ nền trắng phía trên */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-[24%] -z-10 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -168,6 +168,11 @@ const vi = {
     "da-phuong-thuc": "Logistics đa phương thức",
   },
   float: { zalo: "Chat Zalo", call: "Gọi ngay" },
+  video: {
+    badge: "Phóng sự truyền hình · DNTV",
+    watch: "Xem video phỏng vấn",
+    comingSoon: "Video phỏng vấn đang được cập nhật — bạn có thể gắn link YouTube hoặc file .mp4 tại lib/site.ts (interviewVideoUrl).",
+  },
   v2: {
     badge: "Triển lãm hình ảnh thực tế",
     heroTitle: ["Vững nhịp vận tải,", "kiến tạo hạ tầng Việt"],
@@ -374,6 +379,11 @@ const en: Dict = {
     "da-phuong-thuc": "Multimodal logistics",
   },
   float: { zalo: "Zalo chat", call: "Call now" },
+  video: {
+    badge: "TV Feature · DNTV",
+    watch: "Watch interview video",
+    comingSoon: "Interview video coming soon — add a YouTube URL or local .mp4 path in lib/site.ts (interviewVideoUrl).",
+  },
   v2: {
     badge: "Visual Fleet & Project Exhibition",
     heroTitle: ["Driving precision,", "building Vietnam's infrastructure"],
@@ -578,6 +588,11 @@ const zh: Dict = {
     "da-phuong-thuc": "多式联运物流",
   },
   float: { zalo: "Zalo 聊天", call: "立即致电" },
+  video: {
+    badge: "电视专题报道 · DNTV",
+    watch: "观看采访视频",
+    comingSoon: "采访视频正在更新中 — 可在 lib/site.ts (interviewVideoUrl) 配置 YouTube 链接或本地 .mp4 文件。",
+  },
   v2: {
     badge: "实景影像展厅",
     heroTitle: ["稳健运力，", "共筑越南基础设施"],
@@ -782,6 +797,11 @@ const ko: Dict = {
     "da-phuong-thuc": "복합 물류 운송",
   },
   float: { zalo: "Zalo 상담", call: "전화 문의" },
+  video: {
+    badge: "방송 인터뷰 · DNTV",
+    watch: "인터뷰 영상 보기",
+    comingSoon: "인터뷰 영상이 곧 업데이트됩니다 — lib/site.ts (interviewVideoUrl)에 YouTube 링크나 .mp4 파일을 연결할 수 있습니다.",
+  },
   v2: {
     badge: "현장 비주얼 쇼케이스",
     heroTitle: ["정확한 운송으로,", "베트남 인프라를 잇다"],
@@ -986,6 +1006,11 @@ const ja: Dict = {
     "da-phuong-thuc": "複合一貫ロジスティクス",
   },
   float: { zalo: "Zalo 相談", call: "今すぐ電話" },
+  video: {
+    badge: "テレビ特集 · DNTV",
+    watch: "インタビュー動画を見る",
+    comingSoon: "インタビュー動画は準備中です — lib/site.ts (interviewVideoUrl) に YouTube URL または .mp4 パスを設定できます。",
+  },
   v2: {
     badge: "ビジュアル実績ギャラリー",
     heroTitle: ["確かな輸送力で、", "ベトナムのインフラを築く"],

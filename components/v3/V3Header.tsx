@@ -18,10 +18,13 @@ export default function V3Header({ t, locale }: { t: Dict; locale: Locale }) {
   const langRef = useRef<HTMLDivElement>(null);
 
   const links = [
-    { label: t.nav[3], href: "#du-an-v3" },
-    { label: t.nav[2], href: "#dich-vu-v3" },
-    { label: t.clients.eyebrow, href: "#doi-tac-v3" },
-    { label: t.nav[1], href: `/${locale}/gioi-thieu` },
+    { label: t.nav[0], href: "#top", active: true },
+    { label: t.nav[1], href: `/${locale}/gioi-thieu`, active: false },
+    { label: t.nav[2], href: "#dich-vu-v3", active: false },
+    { label: t.nav[3], href: "#du-an-v3", active: false },
+    { label: t.nav[4], href: "#phong-van-v3", active: false },
+    { label: t.nav[5], href: "#tuyen-dung-v3", active: false },
+    { label: t.nav[6], href: "#bao-gia", active: false },
   ];
 
   useEffect(() => {
@@ -51,27 +54,24 @@ export default function V3Header({ t, locale }: { t: Dict; locale: Locale }) {
           </span>
         </Link>
 
-        {/* Giữa: Đường dẫn tối giản kiểu biên tập (gạch chân mảnh khi hover) */}
-        <nav aria-label="V3 Navigation" className="hidden items-center gap-7 lg:flex">
-          {links.map((item) =>
-            item.href.startsWith("#") ? (
-              <a
-                key={item.href}
-                href={item.href}
-                className="relative whitespace-nowrap py-1 text-[13.5px] font-semibold text-ink/75 transition hover:text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-[#e5232a] after:transition-transform hover:after:scale-x-100"
-              >
+        {/* Giữa: Đủ 7 mục điều hướng như V1 kiểu biên tập (1 hàng, không xuống dòng) */}
+        <nav aria-label="V3 Navigation" className="hidden items-center gap-5 xl:flex">
+          {links.map((item) => {
+            const cls = `relative whitespace-nowrap py-1 text-[13.5px] font-semibold transition after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:bg-[#e5232a] after:transition-transform ${
+              item.active
+                ? "text-ink after:scale-x-100"
+                : "text-ink/75 hover:text-ink after:scale-x-0 hover:after:scale-x-100"
+            }`;
+            return item.href.startsWith("#") ? (
+              <a key={item.href} href={item.href} className={cls}>
                 {item.label}
               </a>
             ) : (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="relative whitespace-nowrap py-1 text-[13.5px] font-semibold text-ink/75 transition hover:text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-[#e5232a] after:transition-transform hover:after:scale-x-100"
-              >
+              <Link key={item.href} href={item.href} className={cls}>
                 {item.label}
               </Link>
-            ),
-          )}
+            );
+          })}
         </nav>
 
         {/* Phải: Chuyển nhanh V1 / V2 + 5 ngôn ngữ + nút báo giá tối giản */}
@@ -139,7 +139,7 @@ export default function V3Header({ t, locale }: { t: Dict; locale: Locale }) {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menu"
             aria-expanded={menuOpen}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-ink/12 text-ink lg:hidden"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-ink/12 text-ink xl:hidden"
           >
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d={menuOpen ? "M4 4l10 10M14 4L4 14" : "M2 5h14M2 9h14M2 13h14"} />
@@ -149,7 +149,7 @@ export default function V3Header({ t, locale }: { t: Dict; locale: Locale }) {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-ink/10 bg-white px-5 py-4 lg:hidden">
+        <div className="border-t border-ink/10 bg-white px-5 py-4 xl:hidden">
           <div className="grid gap-1 sm:grid-cols-2">
             {links.map((item) =>
               item.href.startsWith("#") ? (

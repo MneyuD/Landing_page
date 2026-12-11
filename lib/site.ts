@@ -9,6 +9,8 @@ export const site = {
   email: "info@phanhoangminh.vn", // TODO: thay email thật
   address: "Ấp 1, Xã Phước Bình, Huyện Long Thành, Tỉnh Đồng Nai",
   sisterSite: "https://minhnamanh.vn", // TODO: tên miền Minh Nam Anh
+  /** Đường dẫn video phỏng vấn: dán link YouTube (https://youtu.be/...) hoặc file trong /public/videos/phong-su.mp4 */
+  interviewVideoUrl: "",
 };
 
 export const locales = ["vi", "en", "zh", "ko", "ja"] as const;

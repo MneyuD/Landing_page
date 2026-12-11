@@ -37,7 +37,7 @@ export default function V2Footer({ t, locale }: { t: Dict; locale: Locale }) {
   }, []);
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-[#040a14] text-white/75">
+    <footer id="tuyen-dung-v2" className="relative isolate overflow-hidden border-t border-white/10 bg-[#040a14] text-white/75">
       {/* Lưới kiến trúc mảnh tạo chiều sâu nền */}
       <div
         aria-hidden
